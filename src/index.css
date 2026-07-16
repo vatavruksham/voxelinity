@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-ink;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-r from-primary to-accent;
+  }
+
+  .btn-glow {
+    position: relative;
+    box-shadow: 0 6px 20px rgba(34, 211, 238, 0.28);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.48);
+  }
+
+  .glass {
+    @apply border border-white/10 bg-surface-100/80 backdrop-blur-xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ── CSS 3D scene utilities ── */
+  .scene-3d {
+    perspective: 900px;
+    perspective-origin: 50% 45%;
+  }
+
+  .mesh-preserve {
+    transform-style: preserve-3d;
+  }
+
+  .wire-cube {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    transform-style: preserve-3d;
+    animation: spin3d 14s linear infinite;
+  }
+
+  .wire-cube--lg {
+    width: 200px;
+    height: 200px;
+  }
+
+  .wire-cube--sm {
+    width: 96px;
+    height: 96px;
+    animation-duration: 10s;
+  }
+
+  .wire-face {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--wire-stroke, rgba(34, 211, 238, 0.75));
+    background: linear-gradient(
+      135deg,
+      var(--wire-fill, rgba(34, 211, 238, 0.12)),
+      rgba(163, 230, 53, 0.04)
+    );
+    box-shadow:
+      inset 0 0 24px var(--wire-glow, rgba(34, 211, 238, 0.15)),
+      0 0 18px var(--wire-glow, rgba(34, 211, 238, 0.12));
+  }
+
+  .wire-face::before {
+    content: '';
+    position: absolute;
+    inset: 18%;
+    border: 1px solid var(--wire-accent, rgba(163, 230, 53, 0.35));
+  }
+
+  .wire-face-front {
+    transform: translateZ(70px);
+  }
+  .wire-face-back {
+    transform: rotateY(180deg) translateZ(70px);
+  }
+  .wire-face-right {
+    transform: rotateY(90deg) translateZ(70px);
+  }
+  .wire-face-left {
+    transform: rotateY(-90deg) translateZ(70px);
+  }
+  .wire-face-top {
+    transform: rotateX(90deg) translateZ(70px);
+  }
+  .wire-face-bottom {
+    transform: rotateX(-90deg) translateZ(70px);
+  }
+
+  .wire-cube--lg .wire-face-front {
+    transform: translateZ(100px);
+  }
+  .wire-cube--lg .wire-face-back {
+    transform: rotateY(180deg) translateZ(100px);
+  }
+  .wire-cube--lg .wire-face-right {
+    transform: rotateY(90deg) translateZ(100px);
+  }
+  .wire-cube--lg .wire-face-left {
+    transform: rotateY(-90deg) translateZ(100px);
+  }
+  .wire-cube--lg .wire-face-top {
+    transform: rotateX(90deg) translateZ(100px);
+  }
+  .wire-cube--lg .wire-face-bottom {
+    transform: rotateX(-90deg) translateZ(100px);
+  }
+
+  .wire-cube--sm .wire-face-front {
+    transform: translateZ(48px);
+  }
+  .wire-cube--sm .wire-face-back {
+    transform: rotateY(180deg) translateZ(48px);
+  }
+  .wire-cube--sm .wire-face-right {
+    transform: rotateY(90deg) translateZ(48px);
+  }
+  .wire-cube--sm .wire-face-left {
+    transform: rotateY(-90deg) translateZ(48px);
+  }
+  .wire-cube--sm .wire-face-top {
+    transform: rotateX(90deg) translateZ(48px);
+  }
+  .wire-cube--sm .wire-face-bottom {
+    transform: rotateX(-90deg) translateZ(48px);
+  }
+
+  .iso-voxel {
+    transform-style: preserve-3d;
+    animation: floatMesh 5s ease-in-out infinite;
+  }
+
+  .studio-grid {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 75%);
+  }
+
+  .studio-floor {
+    background:
+      linear-gradient(to top, rgba(5, 8, 15, 0.95), transparent),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 31px,
+        rgba(34, 211, 238, 0.12) 31px,
+        rgba(34, 211, 238, 0.12) 32px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(34, 211, 238, 0.08) 31px,
+        rgba(34, 211, 238, 0.08) 32px
+      );
+    transform: perspective(400px) rotateX(62deg);
+    transform-origin: center bottom;
+  }
+
+  .orbit-stage {
+    pointer-events: none;
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    perspective: 600px;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.08);
+  }
+
+  .orbit-ring--a {
+    width: 68%;
+    height: 38%;
+    transform: rotateX(72deg) rotateZ(0deg);
+    animation: orbitSpin 10s linear infinite;
+  }
+
+  .orbit-ring--b {
+    width: 78%;
+    height: 42%;
+    border-color: rgba(163, 230, 53, 0.22);
+    transform: rotateX(68deg) rotateZ(40deg);
+    animation: orbitSpin 14s linear infinite reverse;
+  }
+
+  .orbit-ring--c {
+    width: 56%;
+    height: 30%;
+    border-color: rgba(34, 211, 238, 0.18);
+    transform: rotateX(75deg) rotateZ(-25deg);
+    animation: orbitSpin 8s linear infinite;
+  }
+
+  .mesh-float {
+    animation: floatMesh 5s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+@keyframes spin3d {
+  0% {
+    transform: rotateX(-18deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-18deg) rotateY(360deg);
+  }
+}
+
+@keyframes floatMesh {
+  0%,
+  100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-16px) translateZ(12px);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

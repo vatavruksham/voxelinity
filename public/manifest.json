@@ -1,0 +1,16 @@
+{
+  "name": "Voxelinity",
+  "short_name": "Voxelinity",
+  "description": "AI 3D Asset Generation — Create production-ready 3D models in seconds",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#10b981",
+  "background_color": "#f0fdf8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

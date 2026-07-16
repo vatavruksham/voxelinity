@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vox-grad)"/>
+  <!-- 3D Voxel cube shape -->
+  <path d="M32 14 L48 23 L48 41 L32 50 L16 41 L16 23 Z" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 14 L32 50" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+  <path d="M16 23 L32 32 L48 23" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+  <path d="M32 32 L32 50" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  <!-- Small inner cube accent -->
+  <path d="M32 22 L40 27 L40 35 L32 40 L24 35 L24 27 Z" fill="#ffffff" opacity="0.25"/>
+  <defs>
+    <linearGradient id="vox-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10b981"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+</svg>
