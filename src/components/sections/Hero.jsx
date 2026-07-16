@@ -54,7 +54,7 @@ export default function Hero() {
             className={`${cls()} mt-5 font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl lg:text-4xl`}
             style={sty(100)}
           >
-            Text and images become production-ready 3D.
+            Turn prompts into production-ready 3D assets with AI.
           </h1>
 
           <p
@@ -70,7 +70,7 @@ export default function Hero() {
             style={sty(260)}
           >
             <Button href="/#demo" size="lg">
-              Try Demo
+              AI Demo
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button href="/pricing" variant="secondary" size="lg">

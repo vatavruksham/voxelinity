@@ -28,7 +28,7 @@ export default function CTABanner() {
               to="/#demo"
               className="btn-glow inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-primary to-accent px-8 py-3.5 text-lg font-semibold text-surface transition-all hover:brightness-110"
             >
-              Try Demo
+              Try AI Demo
             </HashLink>
             <Link
               to="/pricing"
