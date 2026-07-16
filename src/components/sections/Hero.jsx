@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, Box } from 'lucide-react';
 import Button from '../ui/Button';
 import { WireCube, OctahedronSVG, IsoVoxelStack, OrbitRings, StudioFloor } from '../ui/WireMesh';
 
@@ -43,35 +43,40 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
         <div className="max-w-3xl">
-          <p
-            className={`${cls()} font-display text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl`}
+          <span
+            className={`${cls()} inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary backdrop-blur`}
             style={sty(0)}
           >
-            <span className="gradient-text">Voxelinity</span>
-          </p>
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            AI 3D Asset Generation
+          </span>
 
           <h1
-            className={`${cls()} mt-5 font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl lg:text-4xl`}
-            style={sty(100)}
+            className={`${cls()} mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl leading-tight`}
+            style={sty(80)}
           >
-            Turn prompts into production-ready 3D assets with AI.
+            Generate{' '}
+            <span className="gradient-text">Production-Ready 3D With AI</span>
           </h1>
 
           <p
-            className={`${cls()} mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg`}
-            style={sty(180)}
+            className={`${cls()} mt-6 max-w-xl text-lg leading-relaxed text-ink-soft`}
+            style={sty(160)}
           >
             Generate clean meshes, PBR materials, and export-ready assets for games,
-            film, and AR — from a prompt or a single reference image.
+            film, and AR — from a text prompt or a single reference image.
           </p>
 
           <div
-            className={`${cls()} mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center`}
-            style={sty(260)}
+            className={`${cls()} mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center`}
+            style={sty(240)}
           >
             <Button href="/#demo" size="lg">
-              AI Demo
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <span className="inline-flex items-center gap-2">
+                <Box className="h-4 w-4" aria-hidden="true" />
+                AI Demo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </Button>
             <Button href="/pricing" variant="secondary" size="lg">
               View Pricing
