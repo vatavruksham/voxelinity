@@ -96,7 +96,7 @@ export default function Pricing() {
                       : 'border border-primary text-primary hover:bg-primary/5'
                   }`}
                 >
-                  Buy Now
+                  BUY NOW
                 </Link>
               </div>
             </AnimateOnScroll>

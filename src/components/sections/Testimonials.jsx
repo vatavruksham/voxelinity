@@ -67,7 +67,7 @@ export default function Testimonials() {
             type="button"
             onClick={() => go(index - 1)}
             aria-label="Previous testimonial"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 rounded-full border border-surface-200 bg-white/80 p-2 text-ink-soft shadow-card backdrop-blur transition-all duration-300 hover:text-primary sm:-translate-x-5"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 rounded-full border border-surface-300 bg-surface-200 p-2 text-ink shadow-card backdrop-blur transition-all duration-300 hover:text-primary hover:border-primary/40 sm:-translate-x-5"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -75,7 +75,7 @@ export default function Testimonials() {
             type="button"
             onClick={() => go(index + 1)}
             aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 rounded-full border border-surface-200 bg-white/80 p-2 text-ink-soft shadow-card backdrop-blur transition-all duration-300 hover:text-primary sm:translate-x-5"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 rounded-full border border-surface-300 bg-surface-200 p-2 text-ink shadow-card backdrop-blur transition-all duration-300 hover:text-primary hover:border-primary/40 sm:translate-x-5"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

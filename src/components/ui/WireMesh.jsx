@@ -117,13 +117,15 @@ export function StudioFloor({ className = '' }) {
 }
 
 /** Knight / character wire silhouette */
-function CharacterMesh({ theme }) {
+function CharacterMesh({ theme, size = 'md' }) {
   const t = styleThemes[theme] || styleThemes.Realistic;
   const isVoxel = theme === 'Voxel';
+  const sizeClass =
+    size === 'lg' ? 'mesh-float h-56 w-48 sm:h-64 sm:w-56' : 'mesh-float h-44 w-40';
   return (
     <svg
       viewBox="0 0 160 180"
-      className="mesh-float h-44 w-40"
+      className={sizeClass}
       style={{ filter: `drop-shadow(0 0 14px ${t.glow})` }}
       aria-hidden="true"
     >
@@ -339,6 +341,77 @@ export function GeneratedMeshPreview({ type = 'character', styleLabel = 'Realist
         <span className="rounded-full border border-white/10 bg-surface-50/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-ink-muted">
           {meta.label}
         </span>
+      </div>
+    </div>
+  );
+}
+
+/** Hero right-rail: production asset preview (SVG mesh, no photos). */
+export function HeroAssetPreview() {
+  return (
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-surface-100 p-3 shadow-card sm:p-4">
+      <div className="relative flex aspect-[4/3] flex-col overflow-hidden rounded-2xl border border-white/5 bg-surface-50">
+        <div className="studio-grid absolute inset-0 opacity-70" />
+        <StudioFloor className="absolute bottom-[-12%] left-[-10%] right-[-10%] h-[48%] opacity-80" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.18),transparent_58%)]" />
+
+        <div className="relative z-10 flex items-center justify-between gap-2 px-3 pt-3">
+          <span className="rounded-md border border-white/10 bg-surface-200/80 px-2 py-1 font-mono text-[10px] tracking-wide text-ink-muted backdrop-blur">
+            ASSET · CHARACTER
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent/10 px-2 py-1 text-[10px] font-semibold text-accent">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+            Mesh ready
+          </span>
+        </div>
+
+        <div className="relative z-10 mx-3 mt-2 rounded-lg border border-primary/20 bg-surface-100/70 px-3 py-2 backdrop-blur">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-primary/80">Prompt</p>
+          <p className="mt-0.5 text-xs leading-snug text-ink-soft sm:text-sm">
+            Medieval knight in plate armor, flowing cape, glowing sword
+          </p>
+        </div>
+
+        <div className="relative z-10 flex flex-1 items-center justify-center">
+          <OrbitRings className="absolute inset-[6%] opacity-65" />
+          <CharacterMesh theme="Realistic" size="lg" />
+        </div>
+
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-3 pb-3">
+          <div className="flex flex-wrap gap-1.5">
+            <span className="rounded-md border border-white/10 bg-surface-200/70 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-ink-muted">
+              12.4k tris
+            </span>
+            <span className="rounded-md border border-white/10 bg-surface-200/70 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-ink-muted">
+              PBR maps
+            </span>
+          </div>
+          <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-primary">
+            GLB · FBX · USD
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {[
+          { label: 'Vehicle', Mesh: VehicleMesh, theme: 'Stylized' },
+          { label: 'Prop', Mesh: PropMesh, theme: 'Realistic' },
+          { label: 'Env', Mesh: EnvironmentMesh, theme: 'Low-Poly' },
+        ].map(({ label, Mesh, theme }) => (
+          <div
+            key={label}
+            className="flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-surface-50/80 p-1"
+          >
+            <div className="flex h-[4.5rem] w-full items-center justify-center">
+              <div className="origin-center scale-[0.42]">
+                <Mesh theme={theme} />
+              </div>
+            </div>
+            <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted">
+              {label}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

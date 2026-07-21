@@ -18,7 +18,7 @@ export const pricing = [
       'Community support',
     ],
     highlighted: false,
-    ctaText: 'Buy Now',
+    ctaText: 'BUY NOW',
   },
   {
     id: 'studio',
@@ -36,7 +36,7 @@ export const pricing = [
       'Priority support',
     ],
     highlighted: true,
-    ctaText: 'Buy Now',
+    ctaText: 'BUY NOW',
   },
   {
     id: 'enterprise',
@@ -55,7 +55,7 @@ export const pricing = [
       'White-label option',
     ],
     highlighted: false,
-    ctaText: 'Buy Now',
+    ctaText: 'BUY NOW',
   },
 ];
 
