@@ -18,7 +18,7 @@ function FeatureVisual({ kind }) {
 }
 
 export default function Features() {
-  useDocumentTitle('Features — Voxelinity');
+  useDocumentTitle('Features - Voxelinity');
 
   return (
     <>

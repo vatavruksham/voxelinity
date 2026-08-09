@@ -7,7 +7,7 @@ import Testimonials from '../components/sections/Testimonials';
 import CTABanner from '../components/sections/CTABanner';
 
 export default function Home() {
-  useDocumentTitle('Voxelinity — AI 3D Asset Generation');
+  useDocumentTitle('Voxelinity - AI 3D Asset Generation');
 
   return (
     <>

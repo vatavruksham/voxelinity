@@ -32,7 +32,7 @@ function FAQItem({ q, a }) {
 }
 
 export default function Pricing() {
-  useDocumentTitle('Pricing — Voxelinity');
+  useDocumentTitle('Pricing - Voxelinity');
 
   return (
     <>

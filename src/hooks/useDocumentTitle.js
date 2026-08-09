@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Voxelinity — AI 3D Asset Generation';
+const DEFAULT_TITLE = 'Voxelinity - AI 3D Asset Generation';
 
 export default function useDocumentTitle(title, description) {
   useEffect(() => {
