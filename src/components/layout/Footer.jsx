@@ -109,7 +109,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 border-t border-white/10 pt-8 text-center">
-          <p className="text-sm text-ink-muted">Voxelinity @ 2026 | All rights reserved.</p>
+          <p className="text-sm text-ink-muted">© 2026 Voxelinity. All rights reserved.</p>
         </div>
       </div>
     </footer>

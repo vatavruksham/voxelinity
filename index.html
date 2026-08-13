@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://voxelinity.com/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#22d3ee" />
     <meta
@@ -13,18 +14,18 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://voxelinity.com/" />
     <meta property="og:title" content="Voxelinity - AI 3D Asset Generation" />
     <meta
       property="og:description"
       content="Generate production-ready 3D models, textures, and environments from text or images. Export glTF, FBX, OBJ, USD."
     />
-    <meta property="og:image" content="/images/og.jpg" />
+    <meta property="og:image" content="https://voxelinity.com/images/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/images/og.jpg" />
+    <meta name="twitter:image" content="https://voxelinity.com/images/og.jpg" />
 
-    <!-- Fonts: Syne (display) + Plus Jakarta Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,9 +34,86 @@
     />
 
     <title>Voxelinity - AI 3D Asset Generation</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Voxelinity",
+            "url": "https://voxelinity.com/",
+            "email": "support@voxelinity.com",
+            "logo": "https://voxelinity.com/favicon.svg",
+            "description": "AI 3D asset generation for production-ready models, textures, and environments."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Voxelinity",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web",
+            "url": "https://voxelinity.com/",
+            "description": "AI 3D generation platform that creates production-ready meshes and textures from text or images using accelerated compute.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Crawlable static HTML for non-JS bots (removed after React mounts) -->
+    <main
+      id="seo-content"
+      style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6;"
+    >
+      <h1>Voxelinity</h1>
+      <p>AI 3D asset generation for production-ready models, textures, and environments.</p>
+      <p>
+        AI 3D generation platform that creates production-ready meshes and textures from text or images using accelerated compute.
+        Voxelinity is an AI product company building software powered by machine
+        learning and accelerated compute - not a consulting or outsourced development firm.
+      </p>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact">Support</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+      <p>Contact: <a href="mailto:support@voxelinity.com">support@voxelinity.com</a></p>
+    </main>
+
     <script type="module" src="/src/main.jsx"></script>
+
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6;">
+        <h1>Voxelinity</h1>
+        <p>AI 3D asset generation for production-ready models, textures, and environments.</p>
+        <p>
+          Voxelinity is an AI product company building software powered by machine
+          learning and accelerated compute - not a consulting or outsourced development firm.
+        </p>
+        <p>
+          <a href="/about">About</a> ·
+          <a href="/contact">Contact</a> ·
+          <a href="/contact">Support</a> ·
+          <a href="/privacy">Privacy Policy</a> ·
+          <a href="/terms">Terms</a> ·
+          <a href="/features">Features</a> ·
+          <a href="/pricing">Pricing</a>
+        </p>
+        <p><a href="mailto:support@voxelinity.com">support@voxelinity.com</a></p>
+      </main>
+    </noscript>
   </body>
 </html>
